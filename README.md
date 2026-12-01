@@ -307,20 +307,17 @@ Never commit `.env` files or real credentials. Only `.env.example` is intended f
 
 ## GitHub submission
 
-This folder is prepared as a Git repository structure and contains a GitHub Actions workflow. To create your remote repository:
+This project folder is already initialized as a Git repository with four meaningful milestone commits and a GitHub Actions workflow. The ZIP includes the `.git` history. To publish it under your GitHub account:
 
-1. Create a new empty repository on GitHub named `arth-project-management-platform`.
-2. In this project folder run:
+1. Create a new empty repository on GitHub named `arth-project-management-platform` (do not initialize it with a README or license).
+2. In this extracted project folder run:
 
    ```bash
-   git init
-   git add .
-   git commit -m "Initial ARTH project management platform"
-   git branch -M main
    git remote add origin https://github.com/<your-username>/arth-project-management-platform.git
+   git branch -M main
    git push -u origin main
    ```
 
-3. Replace `<your-username>` with your GitHub username. Do not push `.env` or private credentials.
+3. Replace `<your-username>` with your GitHub username. Do not push `.env` or private credentials. You can set your Git author identity before your next commit with `git config user.name` and `git config user.email`.
 
-A ZIP archive of this source folder is suitable for uploading to GitHub or sharing. The archive does not create a GitHub remote or publish code by itself.
+The ZIP archive preserves local Git history, but it does not create a GitHub remote or publish code by itself. If you choose GitHub's browser-based file upload instead of `git push`, the uploaded files will not carry the local commit history.
