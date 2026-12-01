@@ -1,0 +1,14 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import api, { dataOf, errorMessage } from '../services/api';
+import { useAuth } from '../context/AuthContext';
+import StatCard from '../components/StatCard';
+export default function Dashboard() {
+  const { user } = useAuth(); const [stats, setStats] = useState(null); const [error, setError] = useState('');
+  useEffect(() => { api.get('/api/dashboard/stats').then(r => setStats(dataOf(r))).catch(e => setError(errorMessage(e))); }, []);
+  return <><div className="page-heading"><div><span className="eyebrow">OVERVIEW</span><h1>Good to see you, {user?.name?.split(' ')[0]}.</h1><p>Here’s what’s moving across your projects.</p></div><Link className="primary-button" to="/projects">View projects <span>→</span></Link></div>
+    {error && <div className="alert error">{error}</div>}
+    <div className="stats-grid"><StatCard label="Total projects" value={stats?.total_projects} note="Projects you can access" icon="▦"/><StatCard label="Active projects" value={stats?.active_projects} note="With work still in progress" icon="◷"/><StatCard label="Total tasks" value={stats?.total_tasks} note="Across your workspace" icon="☷"/><StatCard label="Completed tasks" value={stats?.completed_tasks} note={`${stats?.pending_tasks ?? '—'} still pending`} icon="✓"/></div>
+    <div className="content-grid"><section className="surface"><div className="section-heading"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>Recent projects</h2></div><Link to="/projects" className="text-link">All projects →</Link></div>{stats?.recent_projects?.length ? <div className="list-stack">{stats.recent_projects.map(p => <Link className="project-line" key={p.id} to={`/projects/${p.id}`}><span className="project-symbol">{p.name.slice(0,1).toUpperCase()}</span><span><strong>{p.name}</strong><small>{p.description || 'No description yet'}</small></span><span className="line-arrow">↗</span></Link>)}</div> : <div className="empty-state"><span>▦</span><strong>No projects yet</strong><p>Create your first project to get started.</p><Link to="/projects" className="text-link">Create a project →</Link></div>}</section>
+    <section className="surface"><div className="section-heading"><div><span className="eyebrow">LATEST ACTIVITY</span><h2>Recent tasks</h2></div><Link to="/my-tasks" className="text-link">My tasks →</Link></div>{stats?.recent_tasks?.length ? <div className="task-mini-list">{stats.recent_tasks.map(t => <Link key={t.id} to={`/tasks/${t.id}`} className="task-mini"><span className="task-mini-title">{t.title}<small>Project #{t.project_id}</small></span><span className={`status-pill ${t.status === 'Completed' ? 'done' : t.status === 'In Progress' ? 'progress' : ''}`}>{t.status}</span></Link>)}</div> : <div className="empty-state"><span>☷</span><strong>No tasks to show</strong><p>Tasks from your projects appear here.</p></div>}</section></div></>;
+}
