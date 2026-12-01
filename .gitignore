@@ -1,0 +1,14 @@
+.env
+.env.*.local
+!.env.example
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/tests.db
+**/arth_dev.db
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+*.log
