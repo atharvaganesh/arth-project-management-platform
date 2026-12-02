@@ -321,3 +321,4 @@ This project folder is already initialized as a Git repository with four meaning
 3. Replace `<your-username>` with your GitHub username. Do not push `.env` or private credentials. You can set your Git author identity before your next commit with `git config user.name` and `git config user.email`.
 
 The ZIP archive preserves local Git history, but it does not create a GitHub remote or publish code by itself. If you choose GitHub's browser-based file upload instead of `git push`, the uploaded files will not carry the local commit history.
+# arth-project-management-platform
