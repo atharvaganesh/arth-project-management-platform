@@ -1,14 +1,74 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
 .env
 .env.*.local
 !.env.example
+!.env.*.example
+*.pem
+*.key
+
+# ==========================================
+# PYTHON
+# ==========================================
 **/.venv/
 **/venv/
 **/__pycache__/
 **/*.py[cod]
 **/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.egg-info/
+
+# ==========================================
+# DATABASE AND LOCAL DATA
+# ==========================================
 **/tests.db
 **/arth_dev.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# ==========================================
+# NODE.JS / REACT / VITE
+# ==========================================
 frontend/node_modules/
 frontend/dist/
-.DS_Store
+**/node_modules/
+**/dist/
+**/build/
+.npm/
+
+# ==========================================
+# LOGS
+# ==========================================
 *.log
+logs/
+
+# ==========================================
+# IDE AND EDITOR
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# DOCKER LOCAL DATA
+# ==========================================
+postgres_data/
+**/postgres_data/
+
+# ==========================================
+# POSTMAN PRIVATE ENVIRONMENTS
+# ==========================================
+.postman/environments/*.postman_environment.json

@@ -1,0 +1,79 @@
+﻿ARTH AUTHENTICATION SOURCE REVIEW
+
+
+========== frontend\src\pages\Login.jsx ==========
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { errorMessage } from '../services/api';
+export default function Login() {
+  const { user, login } = useAuth(); const navigate = useNavigate();
+  const [form, setForm] = useState({ email: '', password: '' }); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  if (user) return <Navigate to="/dashboard" replace />;
+  const submit = async (e) => { e.preventDefault(); setError(''); setBusy(true); try { await login(form.email, form.password); navigate('/dashboard'); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); } };
+  return <div className="auth-screen"><section className="auth-panel"><div className="brand"><span className="brand-mark">A</span><span>ARTH<span className="brand-sub">Project Management Platform</span></span></div><div className="auth-copy"><span className="eyebrow">YOUR WORKSPACE, IN SYNC</span><h1>Make progress<br/><em>visible.</em></h1><p>Bring projects, people and priorities together in one clear workspace.</p></div><div className="auth-foot">Project management made purposeful.</div></section><section className="auth-form-side"><form className="auth-form" onSubmit={submit}><span className="eyebrow">WELCOME BACK</span><h2>Sign in to your account</h2><p className="muted">Enter your details to continue to your workspace.</p>{error && <div className="alert error">{error}</div>}<label>Email address<input type="email" required autoComplete="email" value={form.email} onChange={e => setForm({...form,email:e.target.value})} placeholder="you@company.com"/></label><label>Password<input type="password" required autoComplete="current-password" value={form.password} onChange={e => setForm({...form,password:e.target.value})} placeholder="Enter your password"/></label><button className="primary-button full" disabled={busy}>{busy ? 'Signing inâ€¦' : 'Sign in â†’'}</button><p className="auth-switch">New to ARTH? <Link to="/register">Create an account</Link></p></form></section></div>;
+}
+
+
+========== frontend\src\pages\Register.jsx ==========
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { errorMessage } from '../services/api';
+export default function Register() {
+  const { user, register } = useAuth(); const navigate = useNavigate();
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' }); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  if (user) return <Navigate to="/dashboard" replace />;
+  const submit = async (e) => { e.preventDefault(); setError(''); if (form.password !== form.confirm) return setError('Passwords do not match'); setBusy(true); try { await register({ name: form.name, email: form.email, password: form.password }); navigate('/login', { state: { message: 'Account created. Please sign in.' } }); } catch (err) { setError(errorMessage(err)); } finally { setBusy(false); } };
+  return <div className="auth-screen"><section className="auth-panel"><div className="brand"><span className="brand-mark">A</span><span>ARTH<span className="brand-sub">Project Management Platform</span></span></div><div className="auth-copy"><span className="eyebrow">START BUILDING TOGETHER</span><h1>Good work<br/><em>starts here.</em></h1><p>Create your account and bring your next project into focus.</p></div><div className="auth-foot">One workspace. Shared momentum.</div></section><section className="auth-form-side"><form className="auth-form" onSubmit={submit}><span className="eyebrow">GET STARTED</span><h2>Create your account</h2><p className="muted">A few details and you're ready to go.</p>{error && <div className="alert error">{error}</div>}<label>Full name<input required minLength="2" value={form.name} onChange={e => setForm({...form,name:e.target.value})} placeholder="Your name"/></label><label>Email address<input type="email" required value={form.email} onChange={e => setForm({...form,email:e.target.value})} placeholder="you@company.com"/></label><label>Password<input type="password" required minLength="8" value={form.password} onChange={e => setForm({...form,password:e.target.value})} placeholder="At least 8 characters"/></label><label>Confirm password<input type="password" required minLength="8" value={form.confirm} onChange={e => setForm({...form,confirm:e.target.value})} placeholder="Repeat your password"/></label><button className="primary-button full" disabled={busy}>{busy ? 'Creating accountâ€¦' : 'Create account â†’'}</button><p className="auth-switch">Already registered? <Link to="/login">Sign in</Link></p></form></section></div>;
+}
+
+
+========== frontend\src\context\AuthContext.jsx ==========
+import { createContext, useContext, useMemo, useState } from 'react';
+import api, { dataOf } from '../services/api';
+const AuthContext = createContext(null);
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(() => { try { return JSON.parse(sessionStorage.getItem('arth_user') || 'null'); } catch { return null; } });
+  const login = async (email, password) => {
+    const result = dataOf(await api.post('/api/auth/login', { email, password }));
+    sessionStorage.setItem('arth_access_token', result.access_token);
+    sessionStorage.setItem('arth_user', JSON.stringify(result.user));
+    setUser(result.user);
+  };
+  const register = async (payload) => dataOf(await api.post('/api/auth/register', payload));
+  const logout = async () => {
+    try { if (sessionStorage.getItem('arth_access_token')) await api.post('/api/auth/logout'); } finally {
+      sessionStorage.removeItem('arth_access_token'); sessionStorage.removeItem('arth_user'); setUser(null);
+    }
+  };
+  const value = useMemo(() => ({ user, login, register, logout }), [user]);
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+export const useAuth = () => useContext(AuthContext);
+
+
+========== frontend\src\App.jsx ==========
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import AppLayout from './layouts/AppLayout';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import Projects from './pages/Projects';
+import ProjectDetails from './pages/ProjectDetails';
+import MyTasks from './pages/MyTasks';
+import TaskDetails from './pages/TaskDetails';
+import './styles.css';
+export default function App() { return <BrowserRouter><AuthProvider><Routes><Route path="/login" element={<Login/>}/><Route path="/register" element={<Register/>}/><Route element={<ProtectedRoute/>}><Route element={<AppLayout/>}><Route path="/" element={<Navigate to="/dashboard" replace/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/projects" element={<Projects/>}/><Route path="/projects/:projectId" element={<ProjectDetails/>}/><Route path="/my-tasks" element={<MyTasks/>}/><Route path="/tasks/:taskId" element={<TaskDetails/>}/></Route></Route><Route path="*" element={<Navigate to="/dashboard" replace/>}/></Routes></AuthProvider></BrowserRouter>; }
+
+
+========== frontend\src\main.jsx ==========
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
+
+
+========== backend\app\routers\auth.py ==========

@@ -4,3 +4,140 @@
 @media(max-width:850px){.sidebar{position:static;width:auto;height:auto;padding:13px 18px;flex-direction:row;align-items:center;gap:18px}.brand{font-size:15px}.brand-mark{width:32px;height:32px}.nav-label{display:none}.nav-links{display:flex;gap:4px;margin-left:auto}.nav-links a{padding:9px 10px;font-size:11px}.nav-links a span{display:inline}.sidebar-bottom{margin:0 0 0 7px;border:0;padding:0}.sidebar-bottom .user-meta{display:none}.main-area{margin:0}.topbar{height:58px;padding:0 22px}.page-wrap{padding:27px 22px 40px}.content-grid,.project-detail-grid{grid-template-columns:1fr}.auth-screen{grid-template-columns:1fr}.auth-panel{min-height:290px;padding:25px 30px}.auth-copy{margin:32px 0 20px}.auth-copy h1{font-size:43px}.auth-foot{display:none}.auth-form-side{padding:42px 25px}.auth-panel:after{right:-180px;bottom:-260px}}
 @media(max-width:580px){.sidebar{padding:11px 12px;gap:8px}.brand{font-size:0;gap:0}.brand-mark{font-size:18px}.brand-sub{display:none}.nav-links{gap:0}.nav-links a{font-size:0;padding:10px 11px;gap:0}.nav-links a span{display:none}.nav-links a:first-child:before{content:'◫';font-size:16px}.nav-links a:nth-child(2):before{content:'▦';font-size:16px}.nav-links a:nth-child(3):before{content:'☷';font-size:16px}.sidebar-bottom{margin-left:auto}.topbar{padding:0 15px}.topbar-right{font-size:0}.topbar-right .online-dot{height:8px;width:8px}.page-wrap{padding:24px 14px 34px}.page-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:22px}.page-heading h1{font-size:25px}.page-heading p{font-size:11px;line-height:1.6}.stats-grid{gap:10px}.stat-card{padding:14px;min-height:118px}.stat-value{font-size:24px}.stat-top{font-size:10px}.stat-card small{font-size:9px}.surface{padding:16px}.projects-grid{grid-template-columns:1fr}.project-overview-strip{overflow-x:auto}.project-overview-strip>div{min-width:110px;padding:0 14px}.task-create-grid{grid-template-columns:1fr}.task-create-grid .span-2{grid-column:span 1}.task-actions{align-items:flex-start;flex-direction:column}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.toolbar{flex-direction:column}.toolbar .search-input,.toolbar select{max-width:none;width:100%}.owner-chip{font-size:9px}.auth-panel{min-height:250px;padding:21px}.auth-copy{margin:23px 0 5px}.auth-copy h1{font-size:38px;margin:10px 0}.auth-copy p{font-size:11px;margin:0}.auth-form-side{padding:32px 20px}.auth-form h2{font-size:22px}.section-heading h2{font-size:14px}}
 .heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.task-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;border-top:1px solid #edf0f5;margin-top:20px;padding-top:18px}.task-edit-grid label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#3e4e65}.task-edit-grid input,.task-edit-grid textarea,.task-edit-grid select{border:1px solid #dfe5ee;border-radius:7px;background:#fff;padding:10px 11px;outline:none;color:#273951;font-size:12px;width:100%}.task-edit-grid button{align-self:end;justify-self:start}@media(max-width:580px){.heading-actions{width:100%}.task-edit-grid{grid-template-columns:1fr}}
+/* ARTH Forgot Password Link */
+
+.auth-password-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 5px;
+}
+
+.forgot-password-link {
+  color: #3869d4;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #2856b5;
+  text-decoration: underline;
+}
+
+
+/* ==========================================
+   ARTH - FORGOT PASSWORD
+========================================== */
+
+.auth-password-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 5px;
+}
+
+.forgot-password-link {
+  color: #3869d4;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #2856b5;
+  text-decoration: underline;
+}
+
+/* Development reset link */
+
+.development-reset {
+  display: grid;
+  gap: 9px;
+  padding: 15px;
+  border: 1px solid #d5e3ff;
+  border-radius: 9px;
+  background: #f2f6ff;
+}
+
+.development-reset strong {
+  color: #244d91;
+  font-size: 12px;
+}
+
+.development-reset p {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.development-reset a {
+  text-decoration: none;
+}
+
+/* Recovery page messages */
+
+.auth-form .alert.success {
+  line-height: 1.6;
+  margin: 0;
+}
+
+.auth-form .alert.error {
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+
+/* ==========================================
+   ARTH - RESET PASSWORD PAGE
+========================================== */
+
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.auth-form .password-input-wrap input {
+  width: 100%;
+  padding-right: 65px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  color: #3869d4;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.password-toggle:hover {
+  color: #2856b5;
+}
+
+.password-hint {
+  color: #8491a3;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: -8px 0 2px;
+}
+
+.reset-login-button {
+  text-decoration: none;
+  text-align: center;
+}
+
+@media (max-width: 580px) {
+  .password-toggle {
+    right: 7px;
+  }
+}
