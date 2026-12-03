@@ -304,20 +304,3 @@ Never commit `.env` files or real credentials. Only `.env.example` is intended f
 9. **Frontend token storage:** the baseline stores the access token in `sessionStorage`, which is cleared when the browser session ends. HttpOnly Secure cookies and CSRF protection would be preferable for a hardened production deployment.
 10. **Task update rule:** only the creator or assignee can update a task. A project owner has no implicit task-update bypass; the owner can delete only Todo tasks per the stated policy.
 11. **Bonus scope:** refresh tokens, email notifications, activity history, Redis, background workers and WebSockets are not included because mandatory PBAC, core CRUD, integration and containerization take priority.
-
-## GitHub submission
-
-This project folder is already initialized as a Git repository with four meaningful milestone commits and a GitHub Actions workflow. The ZIP includes the `.git` history. To publish it under your GitHub account:
-
-1. Create a new empty repository on GitHub named `arth-project-management-platform` (do not initialize it with a README or license).
-2. In this extracted project folder run:
-
-   ```bash
-   git remote add origin https://github.com/<your-username>/arth-project-management-platform.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-3. Replace `<your-username>` with your GitHub username. Do not push `.env` or private credentials. You can set your Git author identity before your next commit with `git config user.name` and `git config user.email`.
-
-The ZIP archive preserves local Git history, but it does not create a GitHub remote or publish code by itself. If you choose GitHub's browser-based file upload instead of `git push`, the uploaded files will not carry the local commit history.
